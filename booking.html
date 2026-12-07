@@ -1,0 +1,576 @@
+<!-- BEGIN Member 4 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="keywords"
+      content="dentist, dental clinic, MatiHealth, teeth whitening, braces, veneers, Prishtina, Kosovo"
+    />
+    <meta
+      name="description"
+      content="Book a dental appointment with a MatiHealth specialist for a date and time that suits you."
+    />
+    <meta name="author" content="Group E" />
+    <title>Interactive Booking &amp; Contact | MatiHealth Clinic</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" id="themeStyle" href="css/light.css" />
+    <script src="js/script.js"></script>
+  </head>
+  <body
+    onload="
+      loadTheme();
+      loadDoctor();
+    "
+  >
+    <main>
+      <section class="photo-card page-banner">
+        <header class="site-header clearfix">
+          <a href="index.html" class="logo"
+            ><img
+              src="images/logo-dark.svg"
+              width="170"
+              height="37"
+              alt="MatiHealth Clinic"
+          /></a>
+          <div class="header-actions">
+            <button
+              type="button"
+              class="icon-btn"
+              id="themeBtn"
+              onclick="toggleTheme()"
+              aria-label="Switch to dark mode"
+            >
+              <img
+                id="themeIcon"
+                src="images/moon.svg"
+                width="22"
+                height="22"
+                alt=""
+              />
+            </button>
+            <button
+              type="button"
+              class="icon-btn menu-btn"
+              onclick="toggleMenu()"
+              aria-label="Open menu"
+            >
+              &#9776;
+            </button>
+            <a href="booking.html" class="btn-call"
+              >BOOK A VISIT<span class="circle">&rarr;</span></a
+            >
+          </div>
+          <nav class="main-nav" id="mainNav" aria-label="Main menu">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li>
+                <a href="treatments.html">Treatments</a>
+                <ul>
+                  <li>
+                    <a href="treatments.html#general">General dentistry</a>
+                  </li>
+                  <li>
+                    <a href="treatments.html#cosmetic">Cosmetic dentistry</a>
+                  </li>
+                  <li><a href="treatments.html#ortho">Orthodontics</a></li>
+                  <li>
+                    <a href="treatments.html#kids">Children's dentistry</a>
+                  </li>
+                  <li><a href="treatments.html#prices">Price list</a></li>
+                  <li>
+                    <a href="treatments.html#results">Before &amp; after</a>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <a href="doctors.html">Doctors</a>
+                <ul>
+                  <li><a href="doctors.html#team">Our specialists</a></li>
+                  <li><a href="doctors.html#hours">Opening hours</a></li>
+                  <li><a href="doctors.html#clinic">Inside the clinic</a></li>
+                </ul>
+              </li>
+              <li><a href="booking.html" class="active">Booking</a></li>
+            </ul>
+          </nav>
+        </header>
+        <div class="banner-text">
+          <p class="breadcrumb">
+            <a href="index.html">Home</a> &rsaquo; Booking &amp; Contact
+          </p>
+          <h1>Book your visit in a minute.</h1>
+          <p>
+            Choose a treatment, the specialist you want to see, and a date and
+            time. Your confirmation appears on screen straight away.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="book">
+        <div class="container">
+          <div class="confirmation" id="confirmation">
+            <span class="tick">&#10003;</span>
+            <h2>Your appointment is booked!</h2>
+            <p id="confirmDetails"></p>
+            <a href="booking.html" class="btn">Make another booking</a>
+          </div>
+
+          <div class="booking-wrap" id="bookingArea">
+            <form
+              class="booking-form"
+              id="bookingForm"
+              method="post"
+              action="#"
+              autocomplete="on"
+              onsubmit="return validateBooking();"
+              onreset="
+                setTimeout(function () {
+                  fillSpecialists();
+                  greyOutTreatments('');
+                }, 0)
+              "
+            >
+              <input type="hidden" name="clinic" value="MatiHealth Clinic" />
+              <input type="hidden" name="formType" value="Online booking" />
+
+              <fieldset class="box">
+                <legend>1. Treatment &amp; specialist</legend>
+                <div class="row">
+                  <div class="field">
+                    <label for="service">Treatment *</label>
+                    <select
+                      id="service"
+                      name="service"
+                      required
+                      onchange="fillSpecialists()"
+                    >
+                      <option value="">Choose a treatment</option>
+                      <optgroup label="General dentistry">
+                        <option value="Check-up">Check-up</option>
+                        <option value="Cleaning">Professional cleaning</option>
+                        <option value="Filling">Filling</option>
+                        <option value="Gum">Gum treatment</option>
+                      </optgroup>
+                      <optgroup label="Cosmetic dentistry">
+                        <option value="Whitening">Teeth whitening</option>
+                        <option value="Veneers">Veneers</option>
+                        <option value="Bonding">Bonding</option>
+                      </optgroup>
+                      <optgroup label="Orthodontics">
+                        <option value="Braces">Braces consultation</option>
+                        <option value="Aligners">Clear aligners</option>
+                        <option value="Retainer">Retainer</option>
+                      </optgroup>
+                      <optgroup label="Children">
+                        <option value="Sealants">Sealants</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                  <div class="field right">
+                    <label for="specialist">Specialist *</label>
+                    <select id="specialist" name="specialist" required>
+                      <option value="">Choose a treatment first</option>
+                    </select>
+                  </div>
+                </div>
+                <strong>Type of visit</strong><br />
+                <label class="choice"
+                  ><input
+                    type="radio"
+                    name="visitType"
+                    value="First visit"
+                    checked
+                  />
+                  First visit</label
+                >
+                <label class="choice"
+                  ><input
+                    type="radio"
+                    name="visitType"
+                    value="Returning patient"
+                  />
+                  Returning patient</label
+                >
+                <label class="choice"
+                  ><input type="radio" name="visitType" value="Emergency" />
+                  Emergency</label
+                >
+              </fieldset>
+
+              <fieldset class="box">
+                <legend>2. Date &amp; time</legend>
+                <div class="row">
+                  <div class="field">
+                    <label for="visitDate">Date *</label>
+                    <input
+                      type="date"
+                      id="visitDate"
+                      name="visitDate"
+                      required
+                    />
+                  </div>
+                  <div class="field right">
+                    <label for="visitTime"
+                      >Time *
+                      <small
+                        >(Mon&ndash;Fri 09:00&ndash;18:30, Sat until
+                        13:30)</small
+                      ></label
+                    >
+                    <select id="visitTime" name="visitTime" required>
+                      <option value="">Choose a time</option>
+                      <option value="09:00">09:00</option>
+                      <option value="09:30">09:30</option>
+                      <option value="10:00">10:00</option>
+                      <option value="10:30">10:30</option>
+                      <option value="11:00">11:00</option>
+                      <option value="11:30">11:30</option>
+                      <option value="12:00">12:00</option>
+                      <option value="12:30">12:30</option>
+                      <option value="13:00">13:00</option>
+                      <option value="13:30">13:30</option>
+                      <option value="14:00">14:00</option>
+                      <option value="14:30">14:30</option>
+                      <option value="15:00">15:00</option>
+                      <option value="15:30">15:30</option>
+                      <option value="16:00">16:00</option>
+                      <option value="16:30">16:30</option>
+                      <option value="17:00">17:00</option>
+                      <option value="17:30">17:30</option>
+                      <option value="18:00">18:00</option>
+                      <option value="18:30">18:30</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="altDateTime"
+                      >Second choice <small>(optional)</small></label
+                    >
+                    <input
+                      type="datetime-local"
+                      id="altDateTime"
+                      name="altDateTime"
+                    />
+                  </div>
+                  <div class="field right">
+                    <label for="people"
+                      >Number of people <small>(family booking)</small></label
+                    >
+                    <input
+                      type="number"
+                      id="people"
+                      name="people"
+                      min="1"
+                      max="5"
+                      value="1"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="box">
+                <legend>3. Your details</legend>
+                <div class="row">
+                  <div class="field">
+                    <label for="fullName">Full name *</label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      maxlength="40"
+                      pattern=".+ .+"
+                      placeholder="First and last name"
+                      autocomplete="name"
+                      required
+                    />
+                  </div>
+                  <div class="field right">
+                    <label for="email">Email *</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="name@domain.com"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="phone"
+                      >Mobile phone * <small>(044 123 456)</small></label
+                    >
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      placeholder="044 123 456"
+                      pattern="0[4-9][0-9] ?[0-9]{3} ?[0-9]{3}"
+                      autocomplete="tel"
+                      required
+                    />
+                  </div>
+                  <div class="field right">
+                    <label for="age">Age *</label>
+                    <input
+                      type="number"
+                      id="age"
+                      name="age"
+                      min="1"
+                      max="110"
+                      placeholder="e.g. 28"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="city">City</label>
+                    <input
+                      type="text"
+                      id="city"
+                      name="city"
+                      list="cities"
+                      placeholder="Start typing&hellip;"
+                      autocomplete="address-level2"
+                    />
+                    <datalist id="cities">
+                      <option value="Prishtin&euml;"></option>
+                      <option value="Fush&euml; Kosov&euml;"></option>
+                      <option value="Prizren"></option>
+                      <option value="Pej&euml;"></option>
+                      <option value="Gjakov&euml;"></option>
+                      <option value="Ferizaj"></option>
+                      <option value="Gjilan"></option>
+                      <option value="Mitrovic&euml;"></option>
+                    </datalist>
+                  </div>
+                  <div class="field right">
+                    <label for="referral"
+                      >Referral link <small>(optional)</small></label
+                    >
+                    <input
+                      type="url"
+                      id="referral"
+                      name="referral"
+                      placeholder="https://"
+                      autocomplete="off"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="box">
+                <legend>4. A little more</legend>
+                <p>
+                  <strong>Anything bothering you?</strong><br />
+                  <label class="choice"
+                    ><input type="checkbox" name="symptoms" value="Toothache" />
+                    Toothache</label
+                  >
+                  <label class="choice"
+                    ><input
+                      type="checkbox"
+                      name="symptoms"
+                      value="Sensitivity"
+                    />
+                    Sensitivity</label
+                  >
+                  <label class="choice"
+                    ><input
+                      type="checkbox"
+                      name="symptoms"
+                      value="Bleeding gums"
+                    />
+                    Bleeding gums</label
+                  >
+                  <label class="choice"
+                    ><input
+                      type="checkbox"
+                      name="symptoms"
+                      value="Broken tooth"
+                    />
+                    Broken tooth</label
+                  >
+                </p>
+                <label for="notes">Notes for the dentist</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows="4"
+                  cols="40"
+                  placeholder="Allergies, medicines, fears&hellip; anything we should know"
+                ></textarea>
+                <label class="choice" id="consentLabel"
+                  ><input
+                    type="checkbox"
+                    id="consent"
+                    name="consent"
+                    value="yes"
+                    required
+                  />
+                  I agree that MatiHealth may contact me about this appointment
+                  *</label
+                >
+              </fieldset>
+
+              <p class="form-buttons">
+                <input type="submit" class="btn" value="Confirm booking" />
+                <input
+                  type="reset"
+                  class="btn btn-outline"
+                  value="Clear form"
+                />
+              </p>
+            </form>
+
+            <aside class="booking-side">
+              <div class="side-card dark">
+                <h3>Who works when</h3>
+                <ul class="days-list">
+                  <li>Dr. Arta Krasniqi <strong>Mon &ndash; Fri</strong></li>
+                  <li>
+                    Dr. Driton Berisha <strong>Mon, Wed, Fri, Sat</strong>
+                  </li>
+                  <li>Dr. Elira Gashi <strong>Tue, Thu, Sat</strong></li>
+                  <li>Dr. Besnik Morina <strong>Mon, Tue, Thu</strong></li>
+                </ul>
+              </div>
+              <div class="side-card box">
+                <h3>Need help?</h3>
+                <p>Call us and we will book it for you.</p>
+                <p>
+                  <a href="tel:+38344000000"
+                    ><strong>+383 44 000 000</strong></a
+                  >
+                </p>
+                <p>
+                  Mon &ndash; Fri 09:00 &ndash; 19:00<br />Sat 09:00 &ndash;
+                  14:00
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="feedback">
+        <div class="container">
+          <div class="center">
+            <span class="eyebrow">Feedback</span>
+            <h2>How was your visit?</h2>
+            <p class="lead">
+              Rate us from one to five stars and tell us what we can do better.
+            </p>
+          </div>
+          <form
+            class="review-form box"
+            id="feedbackForm"
+            method="post"
+            action="#"
+            onsubmit="return validateFeedback();"
+          >
+            <input type="hidden" name="formType" value="Feedback" />
+            <p class="confirmation" id="feedbackThanks"></p>
+            <div class="review-fields">
+              <label for="fbName"
+                >Name<input
+                  type="text"
+                  id="fbName"
+                  name="fbName"
+                  required
+                  placeholder="Your name"
+              /></label>
+              <label for="fbRating"
+                >Rating
+                <select id="fbRating" name="fbRating">
+                  <option value="5">
+                    &#9733;&#9733;&#9733;&#9733;&#9733; Excellent
+                  </option>
+                  <option value="4">
+                    &#9733;&#9733;&#9733;&#9733; Very good
+                  </option>
+                  <option value="3">&#9733;&#9733;&#9733; Good</option>
+                  <option value="2">&#9733;&#9733; Fair</option>
+                  <option value="1">&#9733; Poor</option>
+                </select>
+              </label>
+            </div>
+            <label for="fbComments"
+              >Comment<textarea
+                id="fbComments"
+                name="fbComments"
+                required
+                rows="3"
+                cols="40"
+                placeholder="Tell us about your visit"
+              ></textarea>
+            </label>
+            <p>
+              <input type="submit" class="btn" value="Post review" />
+              <input type="reset" class="btn btn-outline" value="Clear" />
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer clearfix">
+      <div class="footer-col wide">
+        <img
+          src="images/logo-dark.svg"
+          width="170"
+          height="37"
+          alt="MatiHealth Clinic"
+        />
+        <p>
+          Modern dentistry with gentle care &ndash; for children, adults and
+          seniors in Prishtin&euml;.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="treatments.html">Treatments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="booking.html">Booking</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li>&#9742; <a href="tel:+38344000000">+383 44 000 000</a></li>
+          <li>
+            &#9993;
+            <a
+              href="mailto:info@matihealth.example?subject=Question%20for%20MatiHealth"
+              >info@matihealth.example</a
+            >
+          </li>
+          <li>
+            &#9873;
+            <a href="https://maps.app.goo.gl/t6LTFATtSRJv9Rv69" target="_blank"
+              >Rr. Nazim Gafurri 12, Prishtin&euml;</a
+            >
+          </li>
+          <li>
+            &#9873;
+            <a
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Rr.%20Nazim%20Gafurri%2012%20Prishtina"
+              target="_blank"
+              >Get directions</a
+            >
+          </li>
+        </ul>
+      </div>
+      <p class="copy">
+        &copy; 2026 MatiHealth Clinic &middot; Web &amp; Mobile I &ndash; Group
+        E
+      </p>
+    </footer>
+  </body>
+</html>
+<!-- END Member 4-->

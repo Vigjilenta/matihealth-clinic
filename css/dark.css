@@ -1,0 +1,74 @@
+/* BEGIN Vigjilenta Sertolli. */
+body {
+  background-color: #0a1a26;
+  color: #e8f1f6;
+}
+a {
+  color: #6cc8f2;
+}
+a:hover {
+  color: #bfe8fb;
+}
+.alt {
+  background-color: #0f2433;
+}
+.eyebrow,
+.icon {
+  background-color: #16364c;
+  color: #6cc8f2;
+}
+.box,
+.table-wrap {
+  background-color: #12293a;
+  border-color: #23445c;
+}
+input,
+select,
+textarea {
+  background-color: #0a1a26;
+  border-color: #2c5370;
+}
+.filter-btn,
+.choice {
+  background-color: #16364c;
+  border-color: #2c5370;
+}
+
+table.prices th,
+table.prices td,
+table.hours td,
+.contact-list li,
+.faq-q,
+.list li {
+  border-color: #23445c;
+}
+table.prices tfoot td,
+tr.today td,
+.num-list li:before,
+table.prices tr.group th {
+  background-color: #16364c;
+}
+table.prices td.price {
+  color: #6cc8f2;
+}
+.list strong {
+  color: #e8f1f6;
+}
+table.prices td + td {
+  color: #a9bfcc;
+}
+table.prices tbody tr:hover {
+  background-color: #16364c;
+}
+.badge {
+  background-color: rgba(11, 42, 63, 0.85);
+  color: #ffffff;
+}
+.multicolumns {
+  column-rule-color: #23445c;
+}
+.confirmation {
+  background-color: #103326;
+  color: #e8f1f6;
+}
+/* END Vigjilenta Sertolli. */

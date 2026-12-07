@@ -1,0 +1,506 @@
+<!-- BEGIN Member 1 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="keywords"
+      content="dentist, dental clinic, MatiHealth, teeth whitening, braces, veneers, Prishtina, Kosovo"
+    />
+    <meta
+      name="description"
+      content="MatiHealth is a modern dental clinic in Prishtina offering check-ups, cleaning, cosmetic dentistry, orthodontics and children's dentistry."
+    />
+    <meta name="author" content="Group E" />
+    <title>MatiHealth Clinic | Modern dentistry with gentle care</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" id="themeStyle" href="css/light.css" />
+    <script src="js/script.js"></script>
+  </head>
+  <body
+    onload="
+      loadTheme();
+      showOpenStatus();
+    "
+  >
+    <main>
+      <section class="photo-card hero">
+        <header class="site-header clearfix">
+          <a href="index.html" class="logo"
+            ><img
+              src="images/logo-dark.svg"
+              width="170"
+              height="37"
+              alt="MatiHealth Clinic"
+          /></a>
+          <div class="header-actions">
+            <button
+              type="button"
+              class="icon-btn"
+              id="themeBtn"
+              onclick="toggleTheme()"
+              aria-label="Switch to dark mode"
+            >
+              <img
+                id="themeIcon"
+                src="images/moon.svg"
+                width="22"
+                height="22"
+                alt=""
+              />
+            </button>
+            <button
+              type="button"
+              class="icon-btn menu-btn"
+              onclick="toggleMenu()"
+              aria-label="Open menu"
+            >
+              &#9776;
+            </button>
+            <a href="booking.html" class="btn-call"
+              >BOOK A VISIT<span class="circle">&rarr;</span></a
+            >
+          </div>
+          <nav class="main-nav" id="mainNav" aria-label="Main menu">
+            <ul>
+              <li><a href="index.html" class="active">Home</a></li>
+              <li>
+                <a href="treatments.html">Treatments</a>
+                <ul>
+                  <li>
+                    <a href="treatments.html#general">General dentistry</a>
+                  </li>
+                  <li>
+                    <a href="treatments.html#cosmetic">Cosmetic dentistry</a>
+                  </li>
+                  <li><a href="treatments.html#ortho">Orthodontics</a></li>
+                  <li>
+                    <a href="treatments.html#kids">Children's dentistry</a>
+                  </li>
+                  <li><a href="treatments.html#prices">Price list</a></li>
+                  <li>
+                    <a href="treatments.html#results">Before &amp; after</a>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <a href="doctors.html">Doctors</a>
+                <ul>
+                  <li><a href="doctors.html#team">Our specialists</a></li>
+                  <li><a href="doctors.html#hours">Opening hours</a></li>
+                  <li><a href="doctors.html#clinic">Inside the clinic</a></li>
+                </ul>
+              </li>
+              <li><a href="booking.html">Booking</a></li>
+            </ul>
+          </nav>
+        </header>
+        <p class="status">
+          <span class="dot" id="statusDot"></span
+          ><span id="statusText">Checking opening hours&hellip;</span>
+        </p>
+        <h1>
+          HEALTHY SMILES<br />GENTLE CARE <br />
+          ALWAYS
+        </h1>
+        <p class="chips">
+          <a class="chip first" href="treatments.html#general"
+            >Dental Check-ups</a
+          >
+          <a class="chip" href="treatments.html#general">Teeth Cleaning</a>
+          <a class="chip" href="treatments.html#cosmetic">Whitening</a>
+          <a class="chip" href="treatments.html#ortho">Braces &amp; Aligners</a>
+          <a class="chip" href="treatments.html#kids">Kids</a>
+        </p>
+        <div class="doctor-slider">
+          <div class="slider-bar">
+            <span id="doctorNumber">1 / 4</span>
+            <button
+              type="button"
+              class="slide-btn"
+              onclick="changeDoctor(-1)"
+              aria-label="Previous specialist"
+            >
+              &lsaquo;
+            </button>
+            <button
+              type="button"
+              class="slide-btn"
+              onclick="changeDoctor(1)"
+              aria-label="Next specialist"
+            >
+              &rsaquo;
+            </button>
+          </div>
+          <a class="doctor-card" href="doctors.html#team">
+            <img
+              id="doctorImg"
+              src="images/arta.jpg"
+              width="86"
+              height="86"
+              alt="Dr. Arta Krasniqi"
+            />
+            <strong id="doctorName">Dr. Arta Krasniqi</strong>
+            <span id="doctorRole">General Dentist</span>
+            <em>Meet our specialists &rarr;</em>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="center">
+            <span class="eyebrow">What we do</span>
+            <h2>Everything your smile needs</h2>
+            <p class="lead">
+              From a child's first check-up to a complete smile makeover, our
+              four specialists work together under one roof.
+            </p>
+          </div>
+          <div class="cards">
+            <div class="service-card">
+              <div class="service-inner box">
+                <div class="service-img">
+                  <img
+                    src="images/general.jpg"
+                    width="600"
+                    height="400"
+                    alt="Dentist checking a patient's teeth with a mirror"
+                  />
+                </div>
+                <div class="service-body">
+                  <h3>General dentistry</h3>
+                  <p>
+                    Check-ups, professional cleaning, fillings and gum care that
+                    keep your teeth healthy for life.
+                  </p>
+                  <a class="more" href="treatments.html#general"
+                    >Learn more &rarr;</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-inner box">
+                <div class="service-img">
+                  <img
+                    src="images/cosmetic.jpg"
+                    width="640"
+                    height="400"
+                    alt="Bright, even smile after whitening and veneers"
+                  />
+                </div>
+                <div class="service-body">
+                  <h3>Cosmetic dentistry</h3>
+                  <p>
+                    Whitening, veneers and bonding for a brighter, more even
+                    smile.
+                  </p>
+                  <a class="more" href="treatments.html#cosmetic"
+                    >Learn more &rarr;</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-inner box">
+                <div class="service-img">
+                  <img
+                    src="images/braces.jpg"
+                    width="640"
+                    height="400"
+                    alt="Straight teeth after orthodontic treatment"
+                  />
+                </div>
+                <div class="service-body">
+                  <h3>Orthodontics</h3>
+                  <p>
+                    Braces and clear aligners that straighten teeth gently, for
+                    teenagers and adults.
+                  </p>
+                  <a class="more" href="treatments.html#ortho"
+                    >Learn more &rarr;</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="container split">
+          <img
+            class="split-img"
+            src="images/outside.jpg"
+            width="800"
+            height="600"
+            alt="The MatiHealth clinic building from the street"
+          />
+          <div class="split-text">
+            <span class="eyebrow">About MatiHealth</span>
+            <h2>A calm visit, every time</h2>
+            <p>
+              MatiHealth was built around one simple idea: going to the dentist
+              should feel calm. Every appointment starts with a conversation,
+              not a drill. We explain what we see, show you your X-rays and give
+              you a clear price before any treatment begins.
+            </p>
+            <ul class="check-list">
+              <li>Clear prices before treatment &ndash; no surprises</li>
+              <li>Evening and Saturday appointments</li>
+              <li>Child-friendly dentist and play corner</li>
+              <li>Same-day help for dental emergencies</li>
+            </ul>
+            <a href="doctors.html" class="btn">Meet the team</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container split">
+          <div class="split-text left">
+            <span class="eyebrow">Real change</span>
+            <h2>See the difference</h2>
+            <p>
+              Chipped and uneven front teeth restored with porcelain veneers.
+              Hover over or tap the photo to see the result.
+            </p>
+            <p>
+              <a href="treatments.html#results" class="btn">See all results</a>
+            </p>
+            <p class="credit">
+              Turning “do not zoom in on this photo” into “take another one.”
+            </p>
+          </div>
+          <div class="split-img right ba" tabindex="0">
+            <img
+              src="images/result4-after.jpg"
+              width="640"
+              height="400"
+              alt="Front teeth after porcelain veneers"
+            />
+            <img
+              class="top"
+              src="images/result4-before.jpg"
+              width="640"
+              height="400"
+              alt="Chipped front teeth before treatment"
+            />
+            <span class="ba-label">Before &rarr; After</span>
+            <span class="ba-hint">Hover or tap to compare</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="container">
+          <div class="center">
+            <span class="eyebrow">Online booking</span>
+            <h2>Book in four easy steps</h2>
+            <p class="lead">
+              Choose what you need, pick your specialist and a time that suits
+              you. You will see your confirmation straight away.
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <div class="step-box box">
+                <span class="step-num">1</span>
+                <h3>Choose a treatment</h3>
+                <p>Check-ups, braces and more.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-box box">
+                <span class="step-num">2</span>
+                <h3>Pick a specialist</h3>
+                <p>Only those who offer it.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-box box">
+                <span class="step-num">3</span>
+                <h3>Select date &amp; time</h3>
+                <p>Any day the specialist works.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-box box">
+                <span class="step-num">4</span>
+                <h3>Get confirmed</h3>
+                <p>See your booking on screen.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="reviews">
+        <div class="container">
+          <div class="center">
+            <span class="eyebrow">Patient feedback</span>
+            <h2>What our patients say</h2>
+            <p class="lead">
+              Real comfort, clear prices and gentle care &ndash; in our
+              patients&rsquo; words.
+            </p>
+          </div>
+          <div class="reviews" id="reviewList">
+            <div class="review">
+              <div class="review-inner box">
+                <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <p>Here everything was explained calmly and nothing hurt.</p>
+                <strong>Blerta K.</strong><span>Check-up &amp; cleaning</span>
+              </div>
+            </div>
+            <div class="review">
+              <div class="review-inner box">
+                <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <p>
+                  My son actually asked when he can come back. Dr. Berisha is
+                  amazing with kids.
+                </p>
+                <strong>Arben H.</strong><span>Children's dentistry</span>
+              </div>
+            </div>
+            <div class="review">
+              <div class="review-inner box">
+                <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</p>
+                <p>
+                  Clear prices and a great whitening result. Booking online took
+                  one minute.
+                </p>
+                <strong>Diellza M.</strong><span>Teeth whitening</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section alt" id="faq">
+        <div class="container">
+          <span class="eyebrow">Questions</span>
+          <h2>Frequently asked questions</h2>
+          <div class="faq box">
+            <button type="button" class="faq-q" onclick="toggleFaq(1)">
+              Does a cleaning hurt?
+            </button>
+            <p class="faq-a" id="faq1">
+              Most people feel only light pressure. If your gums are sensitive,
+              we can use a numbing gel.
+            </p>
+            <button type="button" class="faq-q" onclick="toggleFaq(2)">
+              How long does whitening last?
+            </button>
+            <p class="faq-a" id="faq2">
+              Usually one to three years, depending on coffee, tea and smoking.
+              Touch-ups with take-home trays help it last longer.
+            </p>
+            <button type="button" class="faq-q" onclick="toggleFaq(3)">
+              When should my child first visit?
+            </button>
+            <p class="faq-a" id="faq3">
+              Around the first birthday, or when the first tooth appears. Early
+              visits help children feel relaxed at the dentist.
+            </p>
+            <button type="button" class="faq-q" onclick="toggleFaq(4)">
+              Can I pay in instalments?
+            </button>
+            <p class="faq-a" id="faq4">
+              Yes. For treatments over &euro;300 you can pay in up to 6 monthly
+              instalments.
+            </p>
+            <button type="button" class="faq-q" onclick="toggleFaq(5)">
+              What if I have an emergency?
+            </button>
+            <p class="faq-a" id="faq5">
+              Call us. We keep time free every day for pain, swelling or broken
+              teeth.
+            </p>
+            <button type="button" class="faq-q" onclick="toggleFaq(6)">
+              Are veneers permanent?
+            </button>
+            <p class="faq-a" id="faq6">
+              Porcelain veneers usually last 10&ndash;15 years with good care. A
+              thin layer of enamel is removed, so the treatment cannot be
+              undone.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="cta">
+            <h2>Ready for a healthier smile?</h2>
+            <p>
+              Book online in under a minute and choose the specialist you want
+              to see.
+            </p>
+            <a href="booking.html" class="btn btn-white">Book your visit</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer clearfix">
+      <div class="footer-col wide">
+        <img
+          src="images/logo-dark.svg"
+          width="170"
+          height="37"
+          alt="MatiHealth Clinic"
+        />
+        <p>
+          Modern dentistry with gentle care &ndash; for children, adults and
+          seniors in Prishtin&euml;.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="treatments.html">Treatments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="booking.html">Booking</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li>&#9742; <a href="tel:+38344000000">+383 44 000 000</a></li>
+          <li>
+            &#9993;
+            <a
+              href="mailto:info@matihealth.example?subject=Question%20for%20MatiHealth"
+              >info@matihealth.example</a
+            >
+          </li>
+          <li>
+            &#9873;
+            <a href="https://maps.app.goo.gl/t6LTFATtSRJv9Rv69" target="_blank"
+              >Rr. Nazim Gafurri 12, Prishtin&euml;</a
+            >
+          </li>
+          <li>
+            &#9873;
+            <a
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Rr.%20Nazim%20Gafurri%2012%20Prishtina"
+              target="_blank"
+              >Get directions</a
+            >
+          </li>
+        </ul>
+      </div>
+      <p class="copy">
+        &copy; 2026 MatiHealth Clinic &middot; Web &amp; Mobile I &ndash; Group
+        E
+      </p>
+    </footer>
+  </body>
+</html>
+<!-- END Member 1 -->

@@ -1,0 +1,433 @@
+<!-- BEGIN Vigjilenta Sertolli. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="keywords"
+      content="dentist, dental clinic, MatiHealth, teeth whitening, braces, veneers, Prishtina, Kosovo"
+    />
+    <meta
+      name="description"
+      content="Meet the MatiHealth dental specialists and find our opening hours, address and contact details."
+    />
+    <meta name="author" content="Group E" />
+    <title>Doctors &amp; Clinic Info | MatiHealth Clinic</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" id="themeStyle" href="css/light.css" />
+    <script src="js/script.js"></script>
+  </head>
+  <body
+    onload="
+      loadTheme();
+      showOpenStatus();
+      highlightToday();
+    "
+  >
+    <main>
+      <section class="photo-card page-banner">
+        <header class="site-header clearfix">
+          <a href="index.html" class="logo"
+            ><img
+              src="images/logo-dark.svg"
+              width="170"
+              height="37"
+              alt="MatiHealth Clinic"
+          /></a>
+          <div class="header-actions">
+            <button
+              type="button"
+              class="icon-btn"
+              id="themeBtn"
+              onclick="toggleTheme()"
+              aria-label="Switch to dark mode"
+            >
+              <img
+                id="themeIcon"
+                src="images/moon.svg"
+                width="22"
+                height="22"
+                alt=""
+              />
+            </button>
+            <button
+              type="button"
+              class="icon-btn menu-btn"
+              onclick="toggleMenu()"
+              aria-label="Open menu"
+            >
+              &#9776;
+            </button>
+            <a href="booking.html" class="btn-call"
+              >BOOK A VISIT<span class="circle">&rarr;</span></a
+            >
+          </div>
+          <nav class="main-nav" id="mainNav" aria-label="Main menu">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li>
+                <a href="treatments.html">Treatments</a>
+                <ul>
+                  <li>
+                    <a href="treatments.html#general">General dentistry</a>
+                  </li>
+                  <li>
+                    <a href="treatments.html#cosmetic">Cosmetic dentistry</a>
+                  </li>
+                  <li><a href="treatments.html#ortho">Orthodontics</a></li>
+                  <li>
+                    <a href="treatments.html#kids">Children's dentistry</a>
+                  </li>
+                  <li><a href="treatments.html#prices">Price list</a></li>
+                  <li>
+                    <a href="treatments.html#results">Before &amp; after</a>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <a href="doctors.html" class="active">Doctors</a>
+                <ul>
+                  <li><a href="doctors.html#team">Our specialists</a></li>
+                  <li><a href="doctors.html#hours">Opening hours</a></li>
+                  <li><a href="doctors.html#clinic">Inside the clinic</a></li>
+                </ul>
+              </li>
+              <li><a href="booking.html">Booking</a></li>
+            </ul>
+          </nav>
+        </header>
+        <div class="banner-text">
+          <p class="breadcrumb">
+            <a href="index.html">Home</a> &rsaquo; Doctors &amp; Clinic Info
+          </p>
+          <h1>The people behind your smile.</h1>
+          <p>
+            Four specialists, one friendly team. Find the right dentist for you,
+            see when we are open and how to reach us.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="team">
+        <div class="container">
+          <span class="eyebrow">Our specialists</span>
+          <h2>Meet the team</h2>
+          <p class="lead">Choose a specialty to see who can help you.</p>
+          <div class="filters">
+            <button
+              type="button"
+              class="filter-btn active"
+              onclick="filterDoctors('all', this)"
+            >
+              All specialists
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              onclick="filterDoctors('general', this)"
+            >
+              General
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              onclick="filterDoctors('kids', this)"
+            >
+              Children
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              onclick="filterDoctors('ortho', this)"
+            >
+              Orthodontics
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              onclick="filterDoctors('cosmetic', this)"
+            >
+              Cosmetic
+            </button>
+          </div>
+          <div class="team">
+            <div class="member general">
+              <div class="member-inner box">
+                <span class="badge">Head dentist</span>
+                <div class="member-frame">
+                  <img
+                    src="images/arta.jpg"
+                    width="600"
+                    height="700"
+                    alt="Dr. Arta Krasniqi"
+                  />
+                </div>
+                <h3>Dr. Arta Krasniqi</h3>
+                <p class="role">General Dentist</p>
+                <p class="days">Mon &ndash; Fri</p>
+                <a href="booking.html?doctor=0" class="btn">Book with Arta</a>
+              </div>
+            </div>
+            <div class="member kids">
+              <div class="member-inner box">
+                <span class="badge">Kids</span>
+                <div class="member-frame">
+                  <img
+                    src="images/driton.jpg"
+                    width="600"
+                    height="700"
+                    alt="Dr. Driton Berisha"
+                  />
+                </div>
+                <h3>Dr. Driton Berisha</h3>
+                <p class="role">Pediatric Dentist</p>
+                <p class="days">Mon, Wed, Fri, Sat</p>
+                <a href="booking.html?doctor=1" class="btn">Book with Driton</a>
+              </div>
+            </div>
+            <div class="member ortho">
+              <div class="member-inner box">
+                <span class="badge">Braces</span>
+                <div class="member-frame">
+                  <img
+                    src="images/elira.jpg"
+                    width="600"
+                    height="700"
+                    alt="Dr. Elira Gashi"
+                  />
+                </div>
+                <h3>Dr. Elira Gashi</h3>
+                <p class="role">Orthodontist</p>
+                <p class="days">Tue, Thu, Sat</p>
+                <a href="booking.html?doctor=2" class="btn">Book with Elira</a>
+              </div>
+            </div>
+            <div class="member cosmetic">
+              <div class="member-inner box">
+                <span class="badge">Smile design</span>
+                <div class="member-frame">
+                  <img
+                    src="images/besnik.jpg"
+                    width="600"
+                    height="700"
+                    alt="Dr. Besnik Morina"
+                  />
+                </div>
+                <h3>Dr. Besnik Morina</h3>
+                <p class="role">Cosmetic Dentist</p>
+                <p class="days">Mon, Tue, Thu</p>
+                <a href="booking.html?doctor=3" class="btn">Book with Besnik</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="container clearfix">
+          <div class="info-box box" id="hours">
+            <h2>Opening hours</h2>
+            <p class="open-line">
+              <span class="dot" id="statusDot"></span
+              ><span id="statusText">Checking&hellip;</span>
+            </p>
+            <table class="hours">
+              <tr id="day1">
+                <td>Monday</td>
+                <td class="time">09:00 &ndash; 19:00</td>
+              </tr>
+              <tr id="day2">
+                <td>Tuesday</td>
+                <td class="time">09:00 &ndash; 19:00</td>
+              </tr>
+              <tr id="day3">
+                <td>Wednesday</td>
+                <td class="time">09:00 &ndash; 19:00</td>
+              </tr>
+              <tr id="day4">
+                <td>Thursday</td>
+                <td class="time">09:00 &ndash; 19:00</td>
+              </tr>
+              <tr id="day5">
+                <td>Friday</td>
+                <td class="time">09:00 &ndash; 19:00</td>
+              </tr>
+              <tr id="day6">
+                <td>Saturday</td>
+                <td class="time">09:00 &ndash; 14:00</td>
+              </tr>
+              <tr id="day0">
+                <td>Sunday</td>
+                <td class="time closed">Closed</td>
+              </tr>
+            </table>
+          </div>
+          <div class="info-box box" id="find">
+            <h2>How to find us</h2>
+            <ul class="contact-list">
+              <li>
+                <span class="icon">&#9873;</span
+                ><a
+                  href="https://maps.app.goo.gl/t6LTFATtSRJv9Rv69"
+                  target="_blank"
+                  >Rr. Nazim Gafurri 12, 10000 Prishtin&euml;</a
+                >
+              </li>
+              <li>
+                <span class="icon">&#9742;</span
+                ><a href="tel:+38344000000">+383 44 000 000</a>
+              </li>
+              <li>
+                <span class="icon">&#9993;</span
+                ><a
+                  href="mailto:info@matihealth.example?subject=Question%20for%20MatiHealth"
+                  >info@matihealth.example</a
+                >
+              </li>
+              <li>
+                <span class="icon">&#10148;</span
+                ><a
+                  href="https://www.google.com/maps/dir/?api=1&amp;destination=Rr.%20Nazim%20Gafurri%2012%20Prishtina"
+                  target="_blank"
+                  >Get directions</a
+                >
+              </li>
+            </ul>
+            <h3>Good to know</h3>
+            <ul class="check-list">
+              <li>Free parking behind the building</li>
+              <li>Wheelchair access and a lift to the 1<sup>st</sup> floor</li>
+              <li>Bus lines 1 and 4 stop 200&nbsp;m away</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="clinic">
+        <div class="container">
+          <span class="eyebrow">Inside the clinic</span>
+          <h2>Bright, quiet and spotless</h2>
+          <div class="gallery">
+            <div class="gallery-item">
+              <div class="gallery-frame">
+                <img
+                  src="images/treatment.jpg"
+                  width="800"
+                  height="600"
+                  alt="Treatment room"
+                /><span>Treatment room</span>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-frame">
+                <img
+                  src="images/reception.jpg"
+                  width="800"
+                  height="600"
+                  alt="Reception and waiting area"
+                /><span>Reception</span>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-frame">
+                <img
+                  src="images/equipment2.jpg"
+                  width="800"
+                  height="600"
+                  alt="Modern dental equipment"
+                /><span>Equipment</span>
+              </div>
+            </div>
+          </div>
+          <div class="multicolumns">
+            <p>
+              Every instrument is cleaned, packed and sterilised at
+              134&nbsp;&deg;C after each patient. Single-use items are never
+              reused.
+            </p>
+            <p>
+              Treatment rooms are disinfected between appointments, and fresh
+              air is filtered throughout the day.
+            </p>
+            <p>
+              Digital X-rays show results instantly on screen, so we can explain
+              your treatment right there in the chair.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="container">
+          <div class="cta">
+            <h2>Found your specialist?</h2>
+            <p>Pick a treatment, a dentist and a time that suits you.</p>
+            <a href="booking.html" class="btn btn-white">Book an appointment</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer clearfix">
+      <div class="footer-col wide">
+        <img
+          src="images/logo-dark.svg"
+          width="170"
+          height="37"
+          alt="MatiHealth Clinic"
+        />
+        <p>
+          Modern dentistry with gentle care &ndash; for children, adults and
+          seniors in Prishtin&euml;.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="treatments.html">Treatments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="booking.html">Booking</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li>&#9742; <a href="tel:+38344000000">+383 44 000 000</a></li>
+          <li>
+            &#9993;
+            <a
+              href="mailto:info@matihealth.example?subject=Question%20for%20MatiHealth"
+              >info@matihealth.example</a
+            >
+          </li>
+          <li>
+            &#9873;
+
+            <a href="https://maps.app.goo.gl/t6LTFATtSRJv9Rv69" target="_blank"
+              >Rr. Nazim Gafurri 12, Prishtin&euml;</a
+            >
+          </li>
+          <li>
+            &#9873;
+            <a
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Rr.%20Nazim%20Gafurri%2012%20Prishtina"
+              target="_blank"
+              >Get directions</a
+            >
+          </li>
+        </ul>
+      </div>
+      <p class="copy">
+        &copy; 2026 MatiHealth Clinic &middot; Web &amp; Mobile I &ndash; Group
+        E
+      </p>
+    </footer>
+  </body>
+</html>
+<!-- END Vigjilenta Sertolli. -->
